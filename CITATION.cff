@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software in research, please cite it using the metadata below."
+type: software
+title: "pbr-deactivation-uq: 1D Non-Isothermal rWGS Packed-Bed Reactor Simulator with Catalyst Deactivation and Uncertainty Quantification"
+authors:
+  - alias: "25ch004-Anbu"
+repository-code: "https://github.com/25ch004-Anbu/pbr-deactivation-uq"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-29"
+keywords:
+  - packed-bed-reactor
+  - rwgs
+  - co2-hydrogenation
+  - catalyst-deactivation
+  - uncertainty-quantification
+  - salib
+  - sobol-sensitivity
+  - chemical-engineering
+references:
+  - type: dataset
+    title: "Experimental Reverse Water-Gas Shift (rWGS) Reaction Dataset from a Fixed-Bed Reactor"
+    authors:
+      - family-names: "Komatz"
+        given-names: "Enzo"
+      - family-names: "Andritz"
+        given-names: "Marion"
+      - family-names: "Markowitsch"
+        given-names: "Christoph"
+    doi: "10.17632/SW7225G8XR.2"
+    year: 2026
+    publisher:
+      name: "Mendeley Data"

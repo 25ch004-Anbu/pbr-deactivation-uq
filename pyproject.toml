@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pbr-deactivation-uq"
+version = "0.1.0"
+description = "1D non-isothermal rWGS packed-bed reactor simulator with catalyst deactivation, SALib Sobol sensitivity, and split-conformal 95% UQ"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "25ch004-Anbu" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "SALib>=1.4.7",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+pbr-deactivation-uq = "pbr_deactivation_uq.cli:main"
+
+[project.urls]
+Repository = "https://github.com/25ch004-Anbu/pbr-deactivation-uq"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pbr_deactivation_uq"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests", "benchmarks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]

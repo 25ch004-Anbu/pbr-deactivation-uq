@@ -1,0 +1,49 @@
+# Fixed-bed rWGS simulation baseline configuration (SI units unless stated).
+# Provenance: literature-parameter & [PARAMETER_ASSUMPTION] engineering baseline
+# modeled after miniplant fixed-bed rWGS operating envelopes (550-750 C, 1-10 bar,
+# GHSV 8000-20000 h^-1, H2:CO2 = 2-3; see Komatz et al., Mendeley Data 2026,
+# doi:10.17632/SW7225G8XR.2). No experimental points are stored in this file.
+
+reactor:
+  length_m: 0.30              # [m] catalyst bed length [PARAMETER_ASSUMPTION]
+  inner_diameter_m: 0.0254    # [m] 1-in schedule tube ID [PARAMETER_ASSUMPTION]
+  void_fraction: 0.40         # [-] typical packed-bed porosity (range 0.36-0.44)
+  wall_heat_coeff_w_m2k: 180.0  # [W/(m^2*K)] overall wall heat transfer coeff [PARAMETER_ASSUMPTION]
+  heat_transfer_mode: wall_heated  # isothermal | adiabatic | wall_heated
+  n_axial_nodes: 61           # [-] axial grid resolution for deactivation field a(z, t)
+
+catalyst:
+  particle_diameter_m: 0.0020  # [m] 2 mm pellet / extrudate [PARAMETER_ASSUMPTION]
+  bulk_density_kg_m3: 1100.0   # [kg_cat/m^3_bed] packed bulk density [PARAMETER_ASSUMPTION]
+  include_methanation: true    # include competing CO2 + 4 H2 <-> CH4 + 2 H2O
+
+kinetics:
+  # Reversible power-law with water inhibition (lumped LHHW-form), referenced at T_ref = 923.15 K (650 C).
+  # Apparent activation energies follow typical supported Cu/Fe-Ni rWGS literature (60-85 kJ/mol).
+  ref_temperature_k: 923.15
+  k_rwgs_ref: 0.036           # [mol/(kg_cat*s*bar^(a+b))] calibrated to approach eq. near 700 C at GHSV 14000 h^-1 [PARAMETER_ASSUMPTION]
+  ea_rwgs_j_mol: 72000.0      # [J/mol] apparent rWGS activation energy (literature range 60-85 kJ/mol)
+  alpha_co2_rwgs: 1.0         # [-] CO2 partial-pressure order (H2-rich oxide redox limit)
+  beta_h2_rwgs: 0.35          # [-] H2 partial-pressure order [PARAMETER_ASSUMPTION]
+  k_h2o_inh_bar1: 0.80        # [bar^-1] water adsorption inhibition coeff [PARAMETER_ASSUMPTION]
+  k_meth_ref: 0.0016          # [mol/(kg_cat*s*bar^(a+b))] weak competing methanation (rWGS-selective) [PARAMETER_ASSUMPTION]
+  ea_meth_j_mol: 48000.0      # [J/mol] effective low-T competing methanation E_a [PARAMETER_ASSUMPTION]
+  alpha_co2_meth: 0.50        # [-] CO2 order for methanation [PARAMETER_ASSUMPTION]
+  beta_h2_meth: 0.50          # [-] H2 order for methanation [PARAMETER_ASSUMPTION]
+
+deactivation:
+  # da/dt = -k_d(T) * a^order, k_d(T) = k_d_ref * exp(-E_d/R * (1/T - 1/T_ref))
+  order: 1.0                  # [-] 1.0 = sintering-like first-order; 2.0 = coking-like second-order
+  ref_temperature_k: 923.15   # [K] 650 C reference temperature
+  kd_ref_h1: 3.5e-4           # [h^-1] reference decay rate (~30% activity loss in 1000 h at 650 C) [PARAMETER_ASSUMPTION]
+  ea_deact_j_mol: 75000.0     # [J/mol] thermal sintering activation energy [PARAMETER_ASSUMPTION]
+  total_tos_h: 1000.0         # [h] time-on-stream simulation horizon
+  n_tos_steps: 51             # [-] quasi-steady marching steps
+
+feed:
+  temperature_in_c: 650.0     # [C] inlet gas temperature
+  wall_temperature_c: 650.0   # [C] external furnace wall temperature
+  pressure_bar: 3.0           # [bar] absolute inlet pressure
+  ghsv_h1: 14000.0            # [h^-1] gas hourly space velocity at STP (273.15 K, 1.01325 bar)
+  h2_co2_ratio: 2.5           # [-] molar H2/CO2 feed ratio
+  n2_fraction: 0.0            # [-] inert diluent mole fraction (0 = pure CO2/H2 feed)
